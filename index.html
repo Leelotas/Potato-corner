@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortune Fries | Potato Corner Thailand</title>
+  <meta name="description" content="ลุ้นเมนู รสชาติ และส่วนลดพิเศษจาก Potato Corner Thailand กับ Fortune Fries">
+  <meta property="og:title" content="Fortune Fries — Potato Corner Thailand">
+  <meta property="og:description" content="เสี่ยงเซียมซีเฟร้นฟราย ลุ้นส่วนลดสูงสุด 90%">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ═══════ NAVBAR (matching official site) ═══════ -->
+  <nav class="navbar" id="main-nav">
+    <div class="container">
+      <a href="https://www.potatocornerthailand.com/" class="navbar-logo" id="nav-logo">
+        <img src="https://www.potatocornerthailand.com/images/logo_menu.png" alt="Potato Corner Thailand">
+      </a>
+      <ul class="navbar-nav" id="nav-menu">
+        <li><a href="https://www.potatocornerthailand.com/">หน้าแรก</a></li>
+        <li><a href="https://www.potatocornerthailand.com/aboutus">เกี่ยวกับเรา</a></li>
+        <li><a href="https://www.potatocornerthailand.com/menu">เมนู</a></li>
+        <li><a href="#" class="active">FORTUNE FRIES</a></li>
+        <li><a href="https://www.potatocornerthailand.com/totoclub">TOTO CLUB</a></li>
+        <li><a href="https://www.potatocornerthailand.com/location">สาขา</a></li>
+        <li><a href="https://www.potatocornerthailand.com/contactus">ติดต่อเรา</a></li>
+      </ul>
+      <button class="navbar-toggle" id="nav-toggle" onclick="toggleNav()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════ 1. LANDING POPUP ═══════ -->
+  <div class="popup-overlay dark-overlay" id="popup-overlay">
+    <div class="popup-card center-card" id="popup-card">
+      <div class="popup-banner">
+        <!-- Replaced SVG with the provided cup image -->
+        <img class="popup-cup-image" src="images/potato_corner_cup.png" alt="Fortune Fries Cup">
+      </div>
+      <div class="popup-body">
+        <h2 class="popup-title">Fortune Fries<br><span class="popup-subtitle">ลองเสี่ยงดวงกับ Potato Corner</span></h2>
+        
+        <div class="popup-actions" style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+          <button class="btn btn-green btn-lg btn-block" id="btn-start" onclick="showScreen('screen-form')">
+            เริ่มเสี่ยงดวง
+          </button>
+          <button class="btn btn-outline btn-block" style="border:none; color:var(--text-muted);" id="btn-close-popup" onclick="dismissPopup()">
+            ไว้ทีหลัง
+          </button>
+        </div>
+
+        <div class="popup-footer-info" style="margin-top:20px; font-size:13px; color:var(--text-muted); text-align:center;">
+          <p>คุณมีสิทธิ์สุ่ม <strong>5 ครั้งต่อวัน</strong></p>
+          <p style="color:var(--green); font-weight:500;">แชร์ครั้งแรก รับเพิ่ม 2 ครั้ง</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 2. DATA COLLECTION FORM ═══════ -->
+  <section class="screen screen-form" id="screen-form">
+    <div class="container">
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Fortune Fries</h2>
+          <p>กรอกข้อมูลเพื่อเริ่มเสี่ยงดวง</p>
+        </div>
+        <div class="form-body">
+          <div class="form-group">
+            <label for="input-phone">เบอร์โทรศัพท์</label>
+            <input type="tel" class="form-input" id="input-phone" placeholder="0XX-XXX-XXXX" maxlength="12" required>
+          </div>
+          <div class="form-group">
+            <label>เพศ</label>
+            <div class="gender-group" id="gender-group">
+              <button type="button" class="gender-option" data-value="male" onclick="selectGender(this)">ชาย</button>
+              <button type="button" class="gender-option" data-value="female" onclick="selectGender(this)">หญิง</button>
+              <button type="button" class="gender-option" data-value="other" onclick="selectGender(this)">ไม่ระบุ</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="input-age">อายุ</label>
+            <select class="form-select" id="input-age" required>
+              <option value="" disabled selected>เลือกช่วงอายุ</option>
+              <option value="14-18">14–18 ปี</option>
+              <option value="19-24">19–24 ปี</option>
+              <option value="25-29">25–29 ปี</option>
+              <option value="30+">30+ ปี</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-green btn-block btn-lg" id="btn-submit" onclick="submitForm()">
+            เริ่มเล่น
+          </button>
+          <p class="form-note">ข้อมูลของคุณจะถูกเก็บรักษาอย่างปลอดภัย เพื่อพัฒนาประสบการณ์การใช้งาน</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3. SHAKE SCREEN ═══════ -->
+  <section class="screen screen-shake" id="screen-shake">
+    <div class="container">
+      <div class="shake-container">
+        <div class="shake-plays" id="shake-plays">
+          <span>โอกาสที่เหลือ:</span>
+          <span class="count" id="plays-remaining">5</span>
+          <span>/ 5</span>
+        </div>
+
+        <h2 class="shake-title">เขย่าถ้วยเฟร้นฟราย</h2>
+        <p class="shake-subtitle">Shake your phone to draw a fortune</p>
+
+        <div class="cup-container" id="cup-container">
+          <!-- Central Fries Cup Image -->
+          <img class="cup-image" id="cup-image" src="images/potato_corner_cup.png" alt="Shake Cup">
+          <div class="shake-sound" id="shake-sound">Shake!</div>
+        </div>
+
+        <button class="btn btn-green btn-lg" id="btn-shake" onclick="startShake()" style="min-width: 200px;">
+          SHAKE NOW
+        </button>
+
+        <p class="shake-hint">เขย่าโทรศัพท์ หรือกดปุ่มด้านล่าง</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4. FORTUNE RESULT SCREEN ═══════ -->
+  <section class="screen screen-result" id="screen-result">
+    <div class="container">
+      <div class="result-container">
+        <div class="fortune-card" id="fortune-card">
+          <div class="fortune-body fortune-split-layout">
+            <!-- Left Side: Fortune Card -->
+            <div class="fortune-left">
+              <div class="f-card-badge" id="fortune-id-badge">ใบที่ 09</div>
+              <div class="f-card-details">
+                <div class="f-card-title">คำทำนาย</div>
+                <div class="f-card-desc" id="fortune-text">ความสุขที่แท้จริงอยู่ใกล้แค่เอื้อม ลองสิ่งใหม่แล้วแบ่งปันความสุข</div>
+              </div>
+            </div>
+
+            <!-- Right Side: Details & Stats -->
+            <div class="fortune-right">
+              <div class="f-stats">
+                <div class="f-stat-row">
+                  <span class="f-stat-label">Work</span>
+                  <div class="f-stat-bar"><div class="f-stat-fill bg-orange" id="stat-work" style="width: 80%;"></div></div>
+                </div>
+                <div class="f-stat-row">
+                  <span class="f-stat-label">Luck</span>
+                  <div class="f-stat-bar"><div class="f-stat-fill bg-yellow" id="stat-luck" style="width: 100%;"></div></div>
+                </div>
+                <div class="f-stat-row">
+                  <span class="f-stat-label">Energy</span>
+                  <div class="f-stat-bar"><div class="f-stat-fill bg-green" id="stat-energy" style="width: 60%;"></div></div>
+                </div>
+              </div>
+
+              <!-- Lucky Menu -->
+              <div class="f-lucky-menu">
+                <div class="f-lucky-label">Lucky Menu</div>
+                <div class="f-lucky-content">
+                  <img src="https://www.potatocornerthailand.com/images/menu_frenchfries.png" id="lucky-menu-img" alt="Menu">
+                  <div class="f-lucky-text">
+                    <div id="result-menu">เฟรนช์ฟรายส์</div>
+                    <div id="result-flavor" style="color:var(--text-muted); font-size:var(--fs-xs);">Cheese</div>
+                    <span class="dairy-tag hidden" id="dairy-tag">Contains Milk / Butter</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Discount Rarity Progress Bar -->
+              <div class="f-discount-section">
+                <div class="f-discount-header">
+                  <span>ส่วนลดที่ได้</span>
+                  <span class="f-discount-value" id="result-discount">25%</span>
+                </div>
+                <div class="f-rarity-labels">
+                  <span class="r-label" id="rarity-karma">Karma</span>
+                  <span class="r-label" id="rarity-lucky">Lucky Bite</span>
+                  <span class="r-label" id="rarity-flavor">Flavor Boost</span>
+                  <span class="r-label" id="rarity-mega">Mega Luck</span>
+                  <span class="r-label" id="rarity-golden">Golden</span>
+                </div>
+                <div class="f-rarity-bar">
+                  <div class="r-segment bg-gray"></div>
+                  <div class="r-segment bg-blue"></div>
+                  <div class="r-segment bg-purple"></div>
+                  <div class="r-segment bg-red"></div>
+                  <div class="r-segment bg-gold"></div>
+                  <div class="r-indicator" id="rarity-indicator"></div>
+                </div>
+                <div class="f-rarity-title text-center" id="rarity-name" style="margin-top:6px; font-weight:700; font-size:var(--fs-sm); color:var(--text); text-transform:uppercase;">Lucky Bite</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-green btn-lg btn-block" id="btn-view-menu" onclick="showScreen('screen-menu')">
+            Use this fortune
+          </button>
+          <button class="btn btn-outline btn-block" id="btn-play-again" onclick="playAgain()">
+            เสี่ยงดวงอีกครั้ง
+          </button>
+        </div>
+
+        <!-- Social Share -->
+        <div class="share-section">
+          <p class="share-label">แชร์ผลดวงของคุณ</p>
+          <div class="share-btns">
+            <button class="share-btn" id="share-ig" onclick="shareResult('instagram')" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="#E1306C"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5M12 7a5 5 0 110 10 5 5 0 010-10m0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+            </button>
+            <button class="share-btn" id="share-tiktok" onclick="shareResult('tiktok')" title="TikTok">
+              <svg viewBox="0 0 24 24" fill="#000000"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 0010.86 4.48 6.28 6.28 0 001.82-4.48V9.49a8.28 8.28 0 004.76 1.51V7.56a4.83 4.83 0 01-1-.87z"/></svg>
+            </button>
+            <button class="share-btn" id="share-fb" onclick="shareResult('facebook')" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </button>
+            <button class="share-btn" id="share-x" onclick="shareResult('twitter')" title="X">
+              <svg viewBox="0 0 24 24" fill="#000000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </button>
+          </div>
+          <p class="share-bonus-note" id="share-bonus">แชร์ครั้งแรกรับ +2 สิทธิ์เพิ่ม</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 5. MENU SELECTION (matching official layout) ═══════ -->
+  <section class="screen screen-menu" id="screen-menu">
+    <div class="container">
+      <div class="menu-container">
+        
+        <!-- Product Intro -->
+        <div class="menu-hero" style="text-align:center; padding:var(--sp-4) 0; border-bottom:1px solid var(--border); margin-bottom:var(--sp-3);">
+          <img src="" id="custom-menu-img" alt="Menu Image" style="max-height:160px; margin:0 auto var(--sp-2);">
+          <h2 id="custom-menu-name" style="font-size:var(--fs-xl); color:var(--text); font-weight:700;">เมนูแนะนำ</h2>
+        </div>
+
+        <!-- Size Selection -->
+        <div class="customize-section" style="margin-bottom:var(--sp-4);">
+          <h3 class="customize-title" style="font-size:var(--fs-base); font-weight:600; margin-bottom:var(--sp-3);">Size Selection</h3>
+          <div class="sizes-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--sp-2);">
+            <div class="size-card active" data-size="regular" onclick="selectSize(this)" style="padding:var(--sp-3) var(--sp-2); border:2px solid var(--green); border-radius:var(--radius); text-align:center; cursor:pointer; background:var(--green-light);">
+              <div class="size-card-name" style="font-weight:700; color:var(--green-dark);">Regular</div>
+            </div>
+            <div class="size-card" data-size="large" onclick="selectSize(this)" style="padding:var(--sp-3) var(--sp-2); border:1px solid var(--border); border-radius:var(--radius); text-align:center; cursor:pointer;">
+              <div class="size-card-name" style="font-weight:600; color:var(--text);">Large</div>
+            </div>
+            <div class="size-card" data-size="mega" onclick="selectSize(this)" style="padding:var(--sp-3) var(--sp-2); border:1px solid var(--border); border-radius:var(--radius); text-align:center; cursor:pointer; position:relative;">
+              <div class="size-card-name" style="font-weight:600; color:var(--text);">Mega</div>
+              <div class="size-card-desc" style="font-size:10px; color:var(--orange); font-weight:700; margin-top:4px;">Free Drink Included</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flavor Selection -->
+        <div class="customize-section" style="margin-bottom:var(--sp-4);">
+          <h3 class="customize-title" style="font-size:var(--fs-base); font-weight:600; margin-bottom:var(--sp-3);">Flavor Selection</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-2);">
+            <div style="padding:var(--sp-3); border:2px solid var(--green); border-radius:var(--radius); background:var(--green-light);">
+              <div style="font-size:var(--fs-xs); color:var(--green-dark); font-weight:600; text-transform:uppercase; margin-bottom:4px;">Recommended</div>
+              <div id="custom-flavor-name" style="font-weight:700; color:var(--text); font-size:var(--fs-base);">Cheese</div>
+            </div>
+            <div style="padding:var(--sp-3); border:1px solid var(--border); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; cursor:pointer;" onclick="alert('Flavor change coming soon!')">
+              <div style="font-weight:600; color:var(--text-muted);">Change Flavor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-promo" id="mega-promo" style="display:none; background:var(--orange); color:var(--white); padding:var(--sp-3); border-radius:var(--radius); text-align:center; margin-bottom:var(--sp-4);">
+          <p style="font-weight:600; font-size:var(--fs-base);">🎁 แถมฟรี! เครื่องดื่ม 1 แก้ว</p>
+          <span style="font-size:var(--fs-sm); opacity:0.9;">เมื่อเลือกไซส์ Mega</span>
+        </div>
+
+        <!-- Add to Order CTA -->
+        <button class="btn btn-green btn-lg btn-block" onclick="confirmOrder()" style="margin-bottom:var(--sp-4);">
+          Add to Order
+        </button>
+
+        <!-- Online order integration -->
+        <div class="order-section">
+          <p class="order-label" style="text-align:center; color:var(--text-muted); margin-bottom:var(--sp-3);">สั่งซื้อออนไลน์ผ่านสาขา</p>
+          <div class="order-btns" style="display:flex; gap:var(--sp-3);">
+            <a href="https://food.grab.com" target="_blank" class="order-btn-link grab" id="btn-grab" style="flex:1; display:flex; justify-content:center; align-items:center; gap:8px; background:#00B14F; color:white; padding:12px; border-radius:var(--radius); text-decoration:none; font-weight:600;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="10"/></svg>
+              Grab
+            </a>
+            <a href="https://www.lineman.line.me" target="_blank" class="order-btn-link lineman" id="btn-lineman" style="flex:1; display:flex; justify-content:center; align-items:center; gap:8px; background:#00C300; color:white; padding:12px; border-radius:var(--radius); text-decoration:none; font-weight:600;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="10"/></svg>
+              LINE MAN
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6. ORDER TICKET / RECEIPT ═══════ -->
+  <section class="screen screen-ticket" id="screen-ticket">
+    <div class="container">
+      <div class="ticket-card" id="ticket-card">
+        <div class="ticket-header">
+          <img src="https://www.potatocornerthailand.com/images/logo_menu.png" alt="Potato Corner" style="filter: brightness(10);">
+          <h3>Fortune Fries</h3>
+          <p>เสี่ยงเซียมซีเฟร้นฟราย</p>
+        </div>
+
+        <div class="ticket-divider">
+          <div class="ticket-divider-line"></div>
+        </div>
+
+        <div class="ticket-body">
+          <div class="ticket-receipt-details">
+            <div class="tr-label">Fortune Code</div>
+            <div class="tr-value" id="rcp-code">FW8X-9A2K</div>
+            <div class="tr-label">Lucky Menu</div>
+            <div class="tr-value" id="rcp-menu-full">Giga Fries (Cheese)</div>
+            <div class="tr-label">Discount</div>
+            <div class="tr-value highlight" id="rcp-discount">25% OFF</div>
+          </div>
+
+          <div class="ticket-barcode">
+            <!-- Simulated Barcode Using Inline CSS repeating gradient for demonstration -->
+            <div class="barcode-visual"></div>
+            <div class="barcode-text" id="rcp-barcode-num">202684729104</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width:440px; margin:var(--sp-4) auto 0; display:flex; flex-direction:column; gap:var(--sp-2);">
+        <div class="share-section" style="margin-top:0;">
+          <p class="share-label">แชร์คูปองนี้</p>
+          <div class="share-btns">
+            <button class="share-btn" onclick="shareResult('instagram')"><svg viewBox="0 0 24 24" fill="#E1306C"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5M12 7a5 5 0 110 10 5 5 0 010-10m0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></button>
+            <button class="share-btn" onclick="shareResult('tiktok')"><svg viewBox="0 0 24 24" fill="#000"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 0010.86 4.48 6.28 6.28 0 001.82-4.48V9.49a8.28 8.28 0 004.76 1.51V7.56a4.83 4.83 0 01-1-.87z"/></svg></button>
+            <button class="share-btn" onclick="shareResult('facebook')"><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button>
+            <button class="share-btn" onclick="shareResult('twitter')"><svg viewBox="0 0 24 24" fill="#000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-block" onclick="showScreen('screen-leaderboard')">
+          ดูอันดับคนดวงดี
+        </button>
+        <button class="btn btn-light btn-block" onclick="playAgain()">
+          เสี่ยงดวงอีกครั้ง
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 7. LEADERBOARD ═══════ -->
+  <section class="screen screen-leaderboard" id="screen-leaderboard">
+    <div class="container">
+      <div class="lb-container">
+        <div class="section-header">
+          <h2>Top Lucky Players</h2>
+        </div>
+        <p style="color:var(--text-muted); font-size:var(--fs-sm); margin-bottom:var(--sp-4);">ผู้โชคดีที่ได้ส่วนลดสูงสุดในวันนี้</p>
+
+        <div class="lb-table" id="lb-table">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="margin-top:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-2);">
+          <button class="btn btn-green btn-block" onclick="playAgain()">เสี่ยงดวงอีกครั้ง</button>
+          <button class="btn btn-light btn-block" onclick="showScreen('screen-shake')">กลับ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ PLAY LIMIT OVERLAY ═══════ -->
+  <div class="limit-overlay" id="limit-overlay">
+    <div class="limit-modal">
+      <h3>หมดสิทธิ์ในวันนี้</h3>
+      <p>คุณใช้สิทธิ์เสี่ยงดวงครบ 5 ครั้งแล้ว</p>
+      <div class="limit-unlock">
+        <h4>ปลดล็อคสิทธิ์เพิ่ม</h4>
+        <p>แชร์ผลดวงไปโซเชียลเพื่อรับเพิ่มอีก 2 สิทธิ์</p>
+      </div>
+      <div class="share-btns" style="justify-content:center; margin-bottom:var(--sp-4);">
+        <button class="share-btn" onclick="shareForBonus('instagram')"><svg viewBox="0 0 24 24" fill="#E1306C"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5M12 7a5 5 0 110 10 5 5 0 010-10m0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></button>
+        <button class="share-btn" onclick="shareForBonus('facebook')"><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button>
+        <button class="share-btn" onclick="shareForBonus('twitter')"><svg viewBox="0 0 24 24" fill="#000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+      </div>
+      <button class="btn btn-green btn-block" onclick="resetPlays()" style="margin-bottom:var(--sp-2);">รีเซ็ตสิทธิ์</button>
+      <button class="btn btn-light btn-block" onclick="closeLimitOverlay()">ปิด</button>
+    </div>
+  </div>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    Copyright &copy; 2026 <a href="https://www.potatocornerthailand.com/">Potato Corner Thailand</a>
+  </footer>
+
+  <!-- ═══════ SCRIPTS ═══════ -->
+  <script src="js/game.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
